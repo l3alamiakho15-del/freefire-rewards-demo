@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجربة كود الربح</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 250px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+        }
+        #result {
+            margin-top: 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔐 تحقق من كود الربح</h1>
+    <input type="text" id="codeInput" placeholder="دخل الكود ديالك هنا">
+    <button onclick="checkCode()">تحقق</button>
+
+    <div id="result"></div>
+
+    <script>
+        // لائحة الأكواد المربوحة اللي درناها كـ نموذج
+        const winningCodes = [
+            "KZT9R5521F",
+            "LMX4T8832P",
+            "QRP7Z6610K",
+            "BXT8M4405R"
+        ];
+
+        function checkCode() {
+            const enteredCode = document.getElementById("codeInput").value.trim().toUpperCase();
+            const resultDiv = document.getElementById("result");
+
+            if (enteredCode === "") {
+                resultDiv.textContent = "❗ من فضلك دخل الكود.";
+                resultDiv.style.color = "red";
+                return;
+            }
+
+            if (winningCodes.includes(enteredCode)) {
+                resultDiv.textContent = "🎉 مبروك! هاد الكود فيه ربح ديال 5 دراهم";
+                resultDiv.style.color = "green";
+            } else {
+                resultDiv.textContent = "❌ للأسف، هاد الكود ما فيه حتى ربح.";
+                resultDiv.style.color = "black";
+            }
+        }
+    </script>
+
+</body>
+</html>
